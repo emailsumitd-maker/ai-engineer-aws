@@ -1,0 +1,15 @@
+# FICTIONAL entry for the course project. One page per agent, kept next to the code.
+name: CVE triage analyst
+purpose: Rank newly published CVEs for the patching team and draft one ticket per CVE for approval.
+owner: Head of vulnerability management (a named person)
+users: 6 analysts in the vulnerability management team
+model: A Bedrock model chosen by the evaluation gate; the id is recorded in each release record
+data_classes: [public, internal, personal]
+retention: Notes expire after 90 days; the audit log keeps counts and ids, not note text
+may_change: [draft_ticket]
+human_oversight: The shift lead approves every ticket; no ticket is created without a recorded approval
+known_limits: Scores can be wrong for CVEs published today; asset exposure is not known to the agent
+evaluation: {date: 2026-12-01, cases: 240, result: gate passed (Chapter 36)}
+last_review: 2026-12-01
+next_review: 2027-03-01
+incident_contact: security-oncall (see the runbook, Chapter 42)

@@ -1,0 +1,7 @@
+# The offline API needs only these. (RUNNER=live also needs langgraph, langchain-aws, boto3.)
+starlette>=0.40
+uvicorn>=0.30
+PyJWT[crypto]>=2.8
+pydantic>=2.8
+python-dotenv>=1.0
+pyyaml>=6.0

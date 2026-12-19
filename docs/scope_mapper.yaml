@@ -1,0 +1,25 @@
+# FICTIONAL customer, for practice. The second project of the course: an ATT&CK technique mapper.
+customer: ExampleBank threat intelligence team (fictional)
+owner: Lead threat intelligence analyst (a named person, not a team)
+decision: >-
+  Which ATT&CK techniques does this new threat report describe, so detection engineering
+  can check its coverage?
+users: 4 threat intelligence analysts
+volume_per_day: 12
+minutes_per_item_today: 25
+baseline_source: Analysts timed 8 real reports on two different days (spreadsheet attached)
+success_metric:
+  name: Minutes per report until a reviewed technique list is recorded
+  target: >-
+    under 10 minutes, with at least 85% of suggested techniques kept by the reviewing analyst
+  measured_how: Review tool timestamps, plus the share of suggestions the analyst keeps or removes
+allowed_actions: [read, search, suggest_techniques]
+forbidden_actions: [delete, execute, publish_report, change_detection_rules]
+approver: Lead threat intelligence analyst
+data_sources:
+  - {name: MITRE ATT&CK Enterprise, owner: MITRE, sensitivity: public, can_leave_account: true}
+  - {name: Vendor threat reports (licensed), owner: ExampleBank procurement,
+     sensitivity: confidential, can_leave_account: false}
+hosting: {region: eu-west-1, constraints: reports never leave the company AWS account}
+failure_cost: A missed technique leaves a detection gap unreviewed for about a quarter. Medium.
+go_live_date: a pilot of 6 weeks, suggestions only, an analyst reviews every list

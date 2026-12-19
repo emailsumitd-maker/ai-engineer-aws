@@ -1,0 +1,129 @@
+# Tests on every push and pull request. Deploy only from main, only after a person approves.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# [snip:top]
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+# [/snip]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: Make the generated data files (they are not committed)
+        run: |
+          python scripts/make_sample_data.py
+          python scripts/make_rag_corpus.py
+          python scripts/make_injection_cases.py
+          python scripts/make_triage_eval.py
+          python scripts/make_synthetic_traces.py
+          python scripts/make_findings.py
+          python scripts/make_messy_export.py
+          python scripts/make_mapper_sample.py
+      - run: python -m pytest -q
+        env:
+          PYTHONPATH: src
+
+  gate:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-ci.txt
+      - run: python scripts/make_triage_eval.py
+        env:
+          PYTHONPATH: src
+      - name: Offline evaluation gate (candidate against the committed baseline)
+        run: python scripts/ci_eval.py --system v3 --baseline data/eval/baseline_v2.json
+        env:
+          PYTHONPATH: src
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-result
+          path: out/candidate.json
+
+  # [snip:evaljob]
+  live-eval:
+    # Calls Bedrock and costs money: only from main, only after a person approves `evaluation`.
+    if: github.ref == 'refs/heads/main'
+    needs: [test, gate]
+    runs-on: ubuntu-latest
+    environment: evaluation
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+        with:
+          role-to-assume: ${{ vars.EVAL_ROLE_ARN }}
+          role-session-name: ci-live-eval
+          aws-region: ${{ vars.AWS_REGION }}
+  # [/snip]
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python scripts/make_triage_eval.py
+        env:
+          PYTHONPATH: src
+      - run: python ch36/07_live_compare.py --limit 60
+        env:
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          MODEL_FAST: ${{ vars.MODEL_FAST }}
+          MODEL_SMART: ${{ vars.MODEL_SMART }}
+          MAX_MODEL_CALLS: "400"
+
+  # [snip:deployjob]
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: [test, gate, live-eval]
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: deploy-production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@e3dd6a429d7300a6a4c196c26e071d42e0343502
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          role-session-name: ci-deploy
+          aws-region: ${{ vars.AWS_REGION }}
+  # [/snip]
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          npm install -g aws-cdk
+          pip install -r requirements-cdk.txt
+      - name: Deploy the stacks
+        working-directory: infra
+        run: |
+          cdk deploy AieGuardrail --app "python app_guardrail.py" --require-approval never
+          cdk deploy AieApi --app "python app_api.py" --require-approval never
+        env:
+          PYTHONPATH: ../src

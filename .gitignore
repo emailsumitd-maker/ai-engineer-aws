@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+data/raw/
+data/sample/
+outputs/
+node_modules/
+.aws/
+*.pem
+cdk.out/

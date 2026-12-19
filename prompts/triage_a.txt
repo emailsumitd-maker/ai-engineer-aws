@@ -1,0 +1,1 @@
+Extract the fields from this vulnerability description.

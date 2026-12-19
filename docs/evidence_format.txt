@@ -1,0 +1,6 @@
+<evidence source="CISA KEV" fetched="2026-12-17">
+CVE-2099-0001 is in the catalogue. Added 2099-01-05. Ransomware use: Known.
+</evidence>
+<evidence source="EPSS" score_date="2099-01-01">
+Probability 0.9712, percentile 0.9991.
+</evidence>

@@ -1,0 +1,8 @@
+messages = [question]
+repeat until the model answers without asking for a tool, or a limit is reached:
+    reply = model(messages + tool descriptions)
+    messages.append(reply)
+    for each tool request in reply:
+        result = run the tool with validated arguments
+        messages.append(result)
+return the last reply

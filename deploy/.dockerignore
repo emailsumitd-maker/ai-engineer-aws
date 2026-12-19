@@ -1,0 +1,8 @@
+.venv
+.env
+out
+data/raw
+data/sample
+__pycache__
+*.pyc
+.git

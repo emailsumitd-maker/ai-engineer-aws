@@ -1,0 +1,23 @@
+# FICTIONAL customer, for practice. Fill in a copy like this with a real customer in the room.
+customer: ExampleBank security operations (fictional)
+owner: Head of vulnerability management (a named person, not a team)
+decision: Which of this week's new CVEs does the patching team fix first, and in what order?
+users: 6 analysts in the vulnerability management team
+volume_per_day: 40
+minutes_per_item_today: 12
+baseline_source: Analysts timed 10 real CVEs on three different days (spreadsheet attached)
+success_metric:
+  name: Minutes per CVE until a triage decision is recorded
+  target: under 4 minutes, with at least 90% of decisions unchanged by a senior reviewer
+  measured_how: Ticket timestamps, plus a weekly sample of 30 decisions re-reviewed by a senior
+allowed_actions: [read, search, draft_ticket]
+forbidden_actions: [delete, execute, close_ticket, change_priority_without_approval]
+approver: Shift lead of the patching team
+data_sources:
+  - {name: CISA KEV catalogue, owner: CISA, sensitivity: public, can_leave_account: true}
+  - {name: EPSS scores, owner: FIRST, sensitivity: public, can_leave_account: true}
+  - {name: Internal asset inventory, owner: IT operations, sensitivity: confidential,
+     can_leave_account: false}
+hosting: {region: eu-west-1, constraints: no data leaves the company AWS account}
+failure_cost: A wrongly ranked critical CVE stays open about a week longer. Medium.
+go_live_date: a pilot of 4 weeks, read-only, before any ticket is drafted

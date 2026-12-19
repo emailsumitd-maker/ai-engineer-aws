@@ -1,0 +1,6 @@
+# CVEs the analyst is evaluated on. With the sample data the expected priority is computed by
+# the policy in aie.decision. With real data, put your own human labels in "expected".
+- cve: CVE-2099-0001
+- cve: CVE-2099-0002
+- cve: CVE-2099-0003
+- cve: CVE-2099-0004

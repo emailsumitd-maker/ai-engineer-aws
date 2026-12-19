@@ -1,0 +1,58 @@
+- kind: words
+  question: How do attackers keep a program running after a reboot on Windows?
+  relevant:
+  - SYN-001
+  - SYN-002
+- kind: words
+  question: What should we watch for if someone edits crontab?
+  relevant:
+  - SYN-003
+- kind: words
+  question: A user opened a document with a macro. What controls help?
+  relevant:
+  - SYN-004
+- kind: words
+  question: Which sign-in pattern suggests one password tried on many accounts?
+  relevant:
+  - SYN-011
+- kind: words
+  question: How do we spot ransomware early?
+  relevant:
+  - SYN-016
+- kind: words
+  question: Long strange DNS names leaving our network. What is going on?
+  relevant:
+  - SYN-017
+- kind: words
+  question: Someone cleared the security log. Why does that matter?
+  relevant:
+  - SYN-009
+- kind: words
+  question: Which techniques are used to move between Linux servers?
+  relevant:
+  - SYN-013
+- kind: paraphrase
+  question: How does malware survive a restart of the computer?
+  relevant:
+  - SYN-001
+  - SYN-002
+- kind: paraphrase
+  question: Someone keeps guessing one weak secret across lots of users.
+  relevant:
+  - SYN-011
+- kind: paraphrase
+  question: Criminals locked our documents and now demand payment.
+  relevant:
+  - SYN-016
+- kind: paraphrase
+  question: Hidden commands are being sent inside lookups for website names.
+  relevant:
+  - SYN-017
+- kind: paraphrase
+  question: An intruder switched off our malware scanner before the attack.
+  relevant:
+  - SYN-019
+- kind: paraphrase
+  question: Pulling secrets out of a running program's working storage.
+  relevant:
+  - SYN-010

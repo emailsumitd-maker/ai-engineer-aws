@@ -1,0 +1,4 @@
+# Add to .env (never commit it). The key comes from your own LangSmith account settings.
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=<your key, in this file only>
+LANGSMITH_PROJECT=ai-engineer-course

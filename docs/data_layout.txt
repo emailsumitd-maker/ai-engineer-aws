@@ -1,0 +1,11 @@
+data/
+  raw/                      real data (git-ignored; created by scripts/fetch_data.py)
+    kev.json
+    epss.csv.gz
+    attack.json
+    cve/CVE-2021-44228.json     one file per CVE you fetch
+    sigma/                      unzipped Sigma release
+    MANIFEST.json               URL, time, size, sha256, licence for every file
+    SOURCES.md                  attribution text to keep with any shared output
+  sample/                   tiny SYNTHETIC copy (git-ignored; made by make_sample_data.py)
+  eval/                     hand-written test cases (kept in Git; from Chapter 6)

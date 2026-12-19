@@ -1,0 +1,2 @@
+VECTOR_BUCKET=aie-vectors-yourname
+VECTOR_INDEX=notes-v1
